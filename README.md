@@ -51,14 +51,22 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 
-# create demo data (synthetic recordings + synthetic metadata table)
+# 1. create demo data (48 synthetic recordings + a synthetic metadata table)
 python scripts/make_synthetic_data.py
 
-# run everything
+# 2. check that file names and metadata match
+python run_pipeline.py --check
+
+# 3. quick demo run (a few seconds)
+python run_pipeline.py --models logistic,svm --max-features 12
+
+# 4. full run (all 288 features, all three models; Random Forest makes this slow)
 python run_pipeline.py
 ```
 
 Outputs are written to `data/interim/`, `data/processed/` and `results/`. Raw input is never modified.
+
+**About the demo data.** The synthetic signals are random and by default contain *no* difference between the two classes. Even so, the best of many single-feature models can reach a balanced accuracy of 0.6-0.7 purely by chance with so few participants. This is exactly the selection bias described under "Methodological notes", and it is why the ranking files are labelled exploratory. To test that the pipeline can detect a real signal, run `python scripts/make_synthetic_data.py --effect 1.0`.
 
 ### Useful options
 
@@ -66,15 +74,16 @@ Outputs are written to `data/interim/`, `data/processed/` and `results/`. Raw in
 |---|---|
 | `python run_pipeline.py --check` | Validate filenames and metadata matching without processing |
 | `python run_pipeline.py --skip-ml` | Segment, run QC and export features only |
-| `python run_pipeline.py --scenario S3 --models logistic --max-features 3` | Quick smoke test |
+| `python run_pipeline.py --scenario S1 --models logistic --max-features 3` | Quick smoke test on one scenario |
+| `python scripts/make_synthetic_data.py --participants 30 --effect 1.0` | Larger synthetic set with an artificial class difference |
 | `python -m unittest discover -s tests -v` | Run unit tests |
 
 ## Using your own data
 
 1. Put recordings in `data/raw/` (one folder level, `.csv` or `.xlsx`).
-2. Provide a metadata table containing at least: participant ID, condition label, and recording ID matching the file names.
+2. Provide a metadata table (`data/metadata.xlsx`, sheet `metadata`) with the columns `participant_id`, `condition` and `recording_id` (the recording file name without extension). Column names, sheet name and class labels are configurable.
 3. Edit `config/channels.py` to map your column names to standardized channel names.
-4. Edit `config/settings.py`: timepoints, label column names, class labels, QC thresholds, models.
+4. Edit `config/settings.py`: file-name pattern, metadata columns, class labels, timepoints, QC thresholds, models.
 5. Run `python run_pipeline.py --check`, then `python run_pipeline.py`.
 
 See [`docs/USAGE.md`](docs/USAGE.md) for details on inputs, outputs and interpretation.
