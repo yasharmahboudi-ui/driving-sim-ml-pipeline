@@ -2,7 +2,8 @@
 
 A modular, configuration-driven pipeline for classifying experimental conditions from driving-simulator time-series data. It goes from raw recordings to scenario segmentation, quality control, full-duration feature extraction, and participant-grouped cross-validation, and it exports every intermediate and final result.
 
-> **Data notice.** This pipeline was developed and tested on a private dataset that cannot be shared. This repository contains **no real data**. A synthetic data generator is included so that the full workflow can be run end to end. Results obtained on synthetic data have no scientific meaning; they only demonstrate that the pipeline works.
+> **Data notice.** This pipeline was develope
+> d and tested on a private dataset that cannot be shared. This repository contains **no real data**. A synthetic data generator is included so that the full workflow can be run end to end. Results obtained on synthetic data have no scientific meaning; they only demonstrate that the pipeline works.
 
 ## What it does
 
@@ -45,8 +46,8 @@ A modular, configuration-driven pipeline for classifying experimental conditions
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/yasharmahboudi-ui/driving-sim-ml-pipeline.git
+cd driving-sim-ml-pipeline
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
